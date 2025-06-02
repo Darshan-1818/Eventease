@@ -1,0 +1,38 @@
+<div id="<%= dom_id event %>">
+<%= image_tag event.main_image, height:"100", width:"100" if event.main_image.attached?%>
+  <p>
+   <h3> <strong>Name:</strong> 
+    <%= event.name %> <h3>
+  </p>
+
+  <p>
+    <strong>Date:</strong>
+    <%= event.date %>
+  </p>
+
+  <p>
+    <strong>Time:</strong>
+    <%= event.time %>
+  </p>
+
+  <p>
+    <strong>Price:</strong>
+    <%= event.price %>
+  </p>
+  <p>
+  <strong>Address:</strong>
+  <%= event.address %>
+  </p>
+
+  <p><strong>Capacity:</strong>
+   <%= event.capacity %>
+   </p>
+  <p>
+    <strong>Description:</strong>
+    <%= event.description %>
+  </p>
+
+  
+
+
+</div>

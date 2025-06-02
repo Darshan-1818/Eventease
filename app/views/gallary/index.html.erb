@@ -1,0 +1,33 @@
+<h1 class="mb-4 text-center">Event Gallery</h1>
+
+<div class="container">
+  <div class="row">
+    <% (@events || @event_gallary || []).each_with_index do |event, index| %>
+      <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm border-primary">
+          
+          <% if event.main_image.attached? %>
+            <%= image_tag event.main_image, class: "card-img-top", style: "height: 200px; object-fit: cover;" %>
+          <% else %>
+            <%= image_tag "placeholder.jpg", class: "card-img-top", style: "height: 200px; object-fit: cover;" %>
+          <% end %>
+
+          <div class="card-body">
+            <h2 class="card-title text-primary"><%= event.name %></h2>
+            <p><strong>Date:</strong> <%= event.date.strftime("%d %b %Y") %></p>
+            <p><strong>Time:</strong> <%= event.time %></p>
+            <p><strong>Price:</strong> ₹<%= number_with_precision(event.price, precision: 2) %></p>
+             <p><strong>Address:</strong> <%= event.address %></p>
+             <p><strong>Capacity:</strong> <%= event.capacity %></p>
+
+            <p><%= truncate(event.description, length: 100) %></p>
+          
+
+            <%= link_to 'Book Event', new_booking_path(event_id: event.id), class: "btn btn-outline-success btn-sm" %>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>
+

@@ -1,0 +1,16 @@
+<h2>Search Results</h2>
+
+<% if @events.present? %>
+  <% @events.each do |event| %>
+    <div class="card mb-3">
+      <div class="card-body">
+        <h5 class="card-title"><%= event.name %></h5>
+        <p class="card-text"><%= event.description %></p>
+        <%= link_to 'Book Event', new_booking_path(event_id: event.id), class: "btn btn-success" %>
+      </div>
+    </div>
+  <% end %>
+<% else %>
+  <p>No events found.</p>
+<% end %>
+

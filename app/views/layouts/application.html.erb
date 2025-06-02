@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "Eventeasy1" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <link rel="manifest" href="/manifest.json">
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body>
+  <p class="notice"><%= notice %></p>
+<p class="alert"><%= alert %></p>
+
+
+
+
+
+
+
+
+    <!-- header section start -->
+<div class="header_section" style="background: linear-gradient(to right, #007bff, #00c6ff); padding: 10px 0;">
+  <div class="container-fluid">
+    <nav class="navbar navbar-expand-lg navbar-dark">
+      <a class="navbar-brand" href="index.html">
+         <img src="https://cdn-icons-png.flaticon.com/512/4341/4341139.png" alt="EventEase Logo" width="40" height="40" class="d-inline-block align-text-top">
+  <span class="ms-2 fw-bold">EventEase</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
+        aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav mr-auto">
+          <li class="nav-item active">
+            <li class="nav-item">
+              <%= link_to "Home", root_path, class: "nav-link text-white" %>
+            </li>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link text-white" href="about.html"></a>
+          </li>
+
+          <% if user_signed_in? %>
+            <li class="nav-item">
+              <span class="nav-link text-white">Logged in as <strong><%= current_user.email %></strong>.</span>
+            </li>
+            <li class="nav-item">
+              <%= link_to "Edit profile", edit_user_registration_path, class: "nav-link text-white" %>
+            </li>
+            <li class="nav-item">
+              <%= link_to "Logout", destroy_user_session_path, data: { turbo_method: :delete }, class: "nav-link text-white" %>
+            </li>
+          <% else %>
+            <li class="nav-item">
+              <%= link_to "Sign up", new_user_registration_path, class: "nav-link text-white" %>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-white" href="about.html"></a>
+            </li>
+            <li class="nav-item">
+              <%= link_to "Login", new_user_session_path, class: "nav-link text-white" %>
+            </li>
+          <% end %>
+
+          <li class="nav-item">
+            <a class="nav-link text-white" href="services.html"></a>
+          </li>
+
+          <li class="nav-item">
+            <%= form_with url: gallary_search_path, method: :get, local: true, class: "form-inline my-2 my-lg-0" do %>
+              <%= text_field_tag :query, params[:query], placeholder: "Search events", class: "form-control mr-2" %>
+              <%= submit_tag "Search", class: "btn btn-light" %>
+            <% end %>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link text-white" href="about.html"></a>
+          </li>
+
+          <li class="nav-item">
+            <% if session[:admin] %>
+              <%= link_to "Admin logout", "/admin/login", class: "nav-link text-white" %>
+            <% else %>
+              <%= link_to "Admin Login", "/admin/login", class: "nav-link text-white" %>
+            <% end %>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link text-white" href="about.html"></a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link text-white" href="/gallary/index">Events</a>
+          </li>
+        </ul>
+
+        <form class="form-inline my-2 my-lg-0">
+          <div class="user_icon mx-2">
+            <a href="#" class="text-white"><i class="fa fa-user" aria-hidden="true"></i></a>
+          </div>
+          <div class="user_icon mx-2">
+            <a href="#" class="text-white"><i class="fa fa-search" aria-hidden="true"></i></a>
+          </div>
+        </form>
+
+        
+      </div>
+    </nav>
+  </div>
+</div>
+<!-- header section end -->
+  <!-- banner section start -->
+      <div class="banner_section layout_padding">
+      
+      </div>
+      <!-- banner section end -->
+      <!-- service section start -->
+       
+      <!-- service section end -->
+     
+      
+
+        
+
+    
+      <!-- price section start -->
+      <div class="price_section layout_padding">
+         <div class="container">
+
+
+              <%= yield %>
+
+            
+            <div class="price_section_2">
+               
+                  
+               </div>
+            </div>
+         </div>
+      </div>
+      <!-- price section end -->
+      <!-- client section start -->
+      
+      <!-- contact section start -->
+      <div class="contact_section layout_padding">
+         
+      </div>
+      <!-- contact section end -->
+      <!-- footer section start -->
+      <div class="footer_section">
+         <div class="location_bg">
+            <div class="container">
+               <div class="location_main">
+                  <ul>
+                     <li>
+                        <a href="#"><img src="/assets/map-icon.png">
+                        <span class="padding_15">Location</span></a>
+                     </li>
+                     <li>
+                        <a href="#"><img src="/assets/call-icon.png">
+                        <span class="padding_15">Call +01 1234567890</span></a>
+                     </li>
+                     <li>
+                        <a href="#"><img src="/assets/mail-icon.png">
+                        <span class="padding_15">demo@gmail.com</span></a>
+                     </li>
+                  </ul>
+               </div>
+            </div>
+         </div>
+         <div class="map_main">
+            <div class="map-responsive">
+               <iframe src="https://www.google.com/maps/embed/v1/place?key=AIzaSyA0s1a7phLN0iaD6-UE7m4qP-z21pH0eSc&amp;q=Eiffel+Tower+Paris+France" width="600" height="400" frameborder="0" style="border:0; width: 100%;" allowfullscreen=""></iframe>
+            </div>
+         </div>
+      </div>
+      <!-- footer section end -->
+      <!-- copyright section start -->
+      <div class="copyright_section">
+         <div class="container">
+            <p class="copyright_text">© 2020 All Rights Reserved.Design by <a href="https://html.design">Free html  Templates</a></p>
+         </div>
+      </div>
+      <!-- copyright section end -->
+      <!-- Javascript files-->
+      <script src="js/jquery.min.js"></script>
+      <script src="js/popper.min.js"></script>
+      <script src="js/bootstrap.bundle.min.js"></script>
+      <script src="js/jquery-3.0.0.min.js"></script>
+      <script src="js/plugin.js"></script>
+      <!-- sidebar -->
+      <script src="js/jquery.mCustomScrollbar.concat.min.js"></script>
+      <script src="js/custom.js"></script>
+      <!-- javascript --> 
+      <script src="js/owl.carousel.js"></script>
+      <script>
+         $('.owl-carousel').owlCarousel({
+            loop:true,
+            margin:35,
+            nav:true,
+            center: true,
+            responsive:{
+             0:{
+                 items:1,
+                    margin:0
+                  },
+                575:{
+                    items:1,
+                    margin:0
+                },
+                768:{
+                    items:3,
+                    margin:0
+                },
+                1000:{
+                    items:3
+                }
+            }
+         })   
+      </script>
+  </body>
+</html>

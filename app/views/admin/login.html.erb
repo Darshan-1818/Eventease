@@ -1,0 +1,25 @@
+<% if flash[:notice] %>
+  <div class="alert alert-info">
+    <%= flash[:notice] %>
+  </div>
+<% end %>
+
+<div class="container mt-5" style="max-width: 500px;">
+  <h2 class="mb-4 text-center">Admin Login</h2>
+
+  <%= form_with url: "/admin/login", method: :post, local: true, class: "border p-4 rounded shadow-sm bg-light" do |form| %>
+    <div class="form-group">
+      <%= form.label :username, "Username", class: "form-label" %>
+      <%= form.text_field :username, class: "form-control", placeholder: "Enter username" %>
+    </div>
+
+    <div class="form-group">
+      <%= form.label :password, "Password", class: "form-label" %>
+      <%= form.password_field :password, class: "form-control", placeholder: "Enter password" %>
+    </div>
+
+    <%= form.submit "Login", class: "btn btn-primary btn-block mt-3" %>
+  <% end %>
+</div>
+
+ 

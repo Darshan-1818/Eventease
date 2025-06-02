@@ -1,0 +1,27 @@
+<h2>Payment for Booking: <%= @booking.event.name %></h2>
+
+<%= form_with url: process_payment_booking_path(@booking), method: :post, local: true do |form| %>
+  <div class="mb-3">
+    <%= form.label :card_number, "Card Number" %>
+    <%= form.text_field :card_number, class: "form-control" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :expiry_month, "Expiry Month (MM)" %>
+    <%= form.text_field :expiry_month, class: "form-control" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :expiry_year, "Expiry Year (YYYY)" %>
+    <%= form.text_field :expiry_year, class: "form-control" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :cvv, "CVV" %>
+    <%= form.text_field :cvv, class: "form-control" %>
+  </div>
+
+  
+  <%= link_to 'Go to Confirmation', confirmation_booking_path(@booking), class: "btn btn-success" %>
+
+<% end %>

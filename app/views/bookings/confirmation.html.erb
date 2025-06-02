@@ -1,0 +1,31 @@
+<% if flash[:notice] %>
+  <div class="alert alert-success mt-3">
+    <%= flash[:notice] %>
+  </div>
+<% end %>
+
+<div class="container mt-5 d-flex justify-content-center">
+  <div class="card shadow-lg rounded-4 border-primary" style="max-width: 500px;">
+    <div class="card-body text-center">
+      <h2 class="card-title text-success mb-4">
+        🎟️ Booking Confirmed!
+      </h2>
+      
+      <p class="mb-2 text-muted">Thank you for booking. Here's your ticket:</p>
+
+      <hr class="my-4">
+
+    
+
+      <div class="mb-3">
+        <h5 class="fw-bold">🎉 <%= @booking.event.name %></h5>
+      </div>
+
+      <p><strong>📅 Booking Date:</strong> <%= @booking.created_at.strftime("%B %d, %Y") %></p>
+
+      <div class="mt-4">
+        <%= link_to '🎨 Go to Gallery', gallary_index_path, class: 'btn btn-outline-primary btn-sm rounded-pill px-4' %>
+      </div>
+    </div>
+  </div>
+</div>
